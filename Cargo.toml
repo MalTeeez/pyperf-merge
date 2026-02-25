@@ -1,0 +1,19 @@
+[package]
+name = "pyperf-merge"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.101"
+clap = { version = "4.5.59", features = ["derive"]}
+regex = "1.12.3"
+
+[profile.profiling]
+inherits = "release"
+split-debuginfo = "unpacked"
+strip = false  # Don't strip symbols
+debug = 2  # Full debug info
+debug-assertions = false
+overflow-checks = false
+lto = false  # LTO can mess with line info
+codegen-units = 1  # Better for profiling
